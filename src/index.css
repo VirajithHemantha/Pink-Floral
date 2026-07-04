@@ -15,13 +15,13 @@
   --color-theme-50: #fff5f7;
   --color-theme-100: #ffe4e9;
   --color-theme-200: #ffd1dc;
-  --color-theme-300: #fbb6ce;
-  --color-theme-400: #f687b3;
-  --color-theme-500: #ed64a6;
-  --color-theme-600: #d53f8c;
-  --color-theme-700: #b83280;
-  --color-theme-800: #97266d;
-  --color-theme-900: #702459;
+  --color-theme-300: #ffd1dc;
+  --color-theme-400: #d4af37;
+  --color-theme-500: #d4af37;
+  --color-theme-600: #8c7326;
+  --color-theme-700: #6b5719;
+  --color-theme-800: #4d3f11;
+  --color-theme-900: #2e260a;
 }
 
 :root {
