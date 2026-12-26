@@ -16,17 +16,17 @@
   --color-theme-100: #ffe4e9;
   --color-theme-200: #ffd1dc;
   --color-theme-300: #ffd1dc;
-  --color-theme-400: #d4af37;
-  --color-theme-500: #d4af37;
-  --color-theme-600: #8c7326;
-  --color-theme-700: #6b5719;
-  --color-theme-800: #4d3f11;
-  --color-theme-900: #2e260a;
+  --color-theme-400: #cf4a78;
+  --color-theme-500: #cf4a78;
+  --color-theme-600: #a8325e;
+  --color-theme-700: #8a2850;
+  --color-theme-800: #6e1f3f;
+  --color-theme-900: #4a1229;
 }
 
 :root {
   background-color: var(--color-paper);
-  color: #4D412F;
+  color: #6e1f3f;
   font-family: var(--font-montserrat);
 }
 
@@ -98,4 +98,204 @@ body {
   background: var(--color-sage);
   opacity: 0.3;
   border-radius: 10px;
+}
+
+/* Rose archway on the opening page: soft edges on wide screens */
+@media (min-width: 48rem) {
+  .arch-image {
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  }
+}
+
+/* Light behind the names so they stay readable inside the arch */
+.arch-glow::before {
+  content: "";
+  position: absolute;
+  inset: -12% -20%;
+  background: radial-gradient(closest-side, rgb(255 245 247 / 0.85), transparent);
+}
+
+.arch-glow > * {
+  position: relative;
+}
+
+/* Butterflies: each wing is half of the picture, folding around the body */
+.butterfly {
+  position: absolute;
+  aspect-ratio: 3 / 2;
+  pointer-events: none;
+  perspective: 400px;
+  animation: butterfly-drift 9s ease-in-out infinite;
+}
+
+.butterfly-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.butterfly-wing {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  background-size: 200% 100%;
+}
+
+.butterfly-wing-left {
+  left: 0;
+  background-position: left;
+  transform-origin: right;
+  animation: wing-left 1.5s ease-in-out infinite alternate;
+}
+
+.butterfly-wing-right {
+  right: 0;
+  background-position: right;
+  transform-origin: left;
+  animation: wing-right 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes wing-left {
+  to { transform: rotateY(62deg); }
+}
+
+@keyframes wing-right {
+  to { transform: rotateY(-62deg); }
+}
+
+@keyframes butterfly-drift {
+  0%, 100% { translate: 0 0; }
+  30% { translate: 14px -16px; }
+  65% { translate: -10px -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .butterfly,
+  .butterfly-wing {
+    animation: none;
+  }
+}
+
+/* Hero: a portrait panel holding the floral frame, sized to fill phones and centred on wide screens */
+.hero {
+  --hero-h: max(100svh, min(177.6vw, 680px));
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: var(--hero-h);
+  overflow: hidden;
+}
+
+.hero-panel {
+  position: relative;
+  width: min(100vw, calc(var(--hero-h) * 0.563));
+  height: 100%;
+  container-type: inline-size;
+}
+
+/* Flowers keep their shape; only the plain stretch between them grows on taller phones */
+.hero-frame {
+  position: absolute;
+  inset: 0;
+  border-style: solid;
+  border-width: 0;
+  border-image-slice: 505 0 945 0 fill;
+  border-image-width: 53.7cqw 0 100.4cqw 0;
+  border-image-repeat: stretch;
+}
+
+@media (min-aspect-ratio: 57 / 100) {
+  .hero-frame {
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  }
+}
+
+.hero-couple {
+  position: absolute;
+  top: 12.5%;
+  left: 14%;
+  width: 72cqw;
+  opacity: 0.24;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(var(--hero-h) * 0.245);
+  text-align: center;
+}
+
+.hero-names {
+  font-family: var(--font-script);
+  font-size: 20.5cqw;
+  font-weight: 400;
+  line-height: 1.05;
+  color: #a81650;
+  -webkit-text-stroke: 0.016em #a81650;
+  text-shadow: 0 0.016em 0 #e0b05c, 0 0.045em 0.07em rgb(110 31 63 / 0.3);
+}
+
+.hero-ampersand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4cqw;
+  margin-block: 0.5cqw;
+  font-size: 0.6em;
+  line-height: 1.2;
+  color: #b97a26;
+  -webkit-text-stroke-color: #b97a26;
+  text-shadow: none;
+}
+
+.hero-ampersand::before,
+.hero-ampersand::after {
+  content: "";
+  width: 18cqw;
+  height: 1px;
+  background: #c89a4e;
+}
+
+.hero-button,
+.gold-pill {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--fill), var(--fill)) padding-box,
+    linear-gradient(135deg, #f6dfa4, #b9802f 35%, #f3d58f 60%, #b9802f) border-box;
+}
+
+.hero-button {
+  --fill: #a81650;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  width: 58cqw;
+  margin-top: 5cqw;
+  padding-block: 3.1cqw;
+  border-radius: 4cqw;
+  font-family: var(--font-cinzel);
+  font-size: 4.1cqw;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  box-shadow: 0 0.8em 1.6em -0.6em rgb(110 31 63 / 0.6);
+}
+
+.hero-button:hover {
+  --fill: #7d2347;
+}
+
+.gold-pill {
+  --fill: #fff8f4;
+}
+
+.gold-pill:hover {
+  --fill: #ffe9ef;
 }
